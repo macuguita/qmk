@@ -104,20 +104,18 @@ bool process_record_user_rgb(uint16_t keycode, keyrecord_t *record);// jank need
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case FN_MAC:
-	case FN_WIN:
+        case FN_WIN:
             chord_input.fn_held = record->event.pressed;
-            if (chord_input.fn_held) {
+
+            if (record->event.pressed) {
                 chord_input.interval_input = 0;
-            } else {
-                if (chord_input.interval_input > 0) {
-                    autoclicker.interval_ms = chord_input.interval_input;
-                    autoclicker.keycode     = (get_mods() & MOD_MASK_SHIFT) ? MS_BTN2 : MS_BTN1;
-                    autoclicker.active      = true;
-                    autoclicker.last_click  = timer_read();
-                } else {
-                    autoclicker.active     = !autoclicker.active;
-                    autoclicker.last_click = timer_read();
-                }
+            } else if (chord_input.interval_input > 0) {
+                autoclicker.interval_ms = chord_input.interval_input;
+                autoclicker.keycode     = (get_mods() & MOD_MASK_SHIFT) ? MS_BTN2 : MS_BTN1;
+                autoclicker.active      = true;
+                autoclicker.last_click  = timer_read();
+            } else if (autoclicker.active) {
+                autoclicker.active = false;
             }
             return true;
 
@@ -129,6 +127,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
             return true;
     }
+
     process_record_user_rgb(keycode, record);
     return true;
 }

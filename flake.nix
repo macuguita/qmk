@@ -20,7 +20,7 @@
           qmkSrc = pkgs.fetchgit {
             url = "https://github.com/Keychron/qmk_firmware.git";
 
-            rev = "4efcc8c9bf87687c9004079743c80d9a023d531c";
+            rev = "57e682caa0a821e6de1b589e6f983f266151ab02";
 
             hash = "sha256-VF7bWFf+KtbPSNUyjl4D+r10MYlmRfFE8VH0Uq6VoU4=";
 
